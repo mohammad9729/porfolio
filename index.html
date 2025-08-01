@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mohammad Khan | Full Stack Developer Portfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <style>
+    :root {
+      --primary: #00f2fe;
+      --secondary: #4facfe;
+      --dark: #121212;
+      --darker: #0a0a0a;
+      --light: #e0e0e0;
+      --lighter: #f8f9fa;
+      --card-bg: #1f1f1f;
+      --navbar-bg: rgba(31, 31, 31, 0.95);
+    }
+    
+    body {
+      background-color: var(--dark);
+      color: var(--light);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    
+    h2 {
+      color: var(--primary);
+      position: relative;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+    
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      border-radius: 3px;
+    }
+    
+    .text-gradient {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: var(--navbar-bg);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    nav.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    nav a {
+      color: var(--light) !important;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      padding: 8px 15px !important;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      color: var(--primary) !important;
+      background: rgba(0, 242, 254, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    
+    .navbar-brand span {
+      color: var(--primary);
+      animation: pulse 2s infinite;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2e5b6e 50%);
+      color: var(--lighter);
+      padding: 120px 0 80px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 50%, rgba(0, 242, 254, 0.1) 0%, transparent 50%);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+    
+    .hero h3 {
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 25px;
+    }
+    
+    .hero p.lead {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    
+    .hero-img {
+      border-radius: 10px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      transform: perspective(1000px) rotateY(-5deg);
+      transition: all 0.5s ease;
+      border: 1px solid rgba(0, 242, 254, 0.2);
+    }
+    
+    .hero-img:hover {
+      transform: perspective(1000px) rotateY(0deg);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    
+    @keyframes pulse {
+      0% { text-shadow: 0 0 5px var(--primary); }
+      50% { text-shadow: 0 0 20px var(--primary); }
+      100% { text-shadow: 0 0 5px var(--primary); }
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+      position: relative;
+    }
+    
+    section:nth-child(even) {
+      background-color: rgba(31, 31, 31, 0.5);
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg);
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      height: 100%;
+      overflow: hidden;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    
+    .card-body {
+      padding: 30px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      border: none;
+      color: var(--dark);
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 242, 254, 0.4);
+      color: var(--dark);
+    }
+    
+    .btn-outline-primary {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+    
+    .btn-outline-primary:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    /* Skills Section */
+    .skill-item {
+      text-align: center;
+      padding: 20px;
+      transition: all 0.3s ease;
+      border-radius: 10px;
+    }
+    
+    .skill-item:hover {
+      background: rgba(0, 242, 254, 0.1);
+      transform: scale(1.05);
+    }
+    
+    .skill-icon {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+    
+    .skill-item:hover .skill-icon {
+      transform: scale(1.1);
+    }
+
+    /* Projects Section */
+    .project-card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: all 0.5s ease;
+      background: linear-gradient(145deg, #1e1e1e, #232323);
+    }
+    
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    
+    .project-img {
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .project-card:hover .project-img {
+      transform: scale(1.05);
+    }
+    
+    .tech-badge {
+      background: rgba(0, 242, 254, 0.2);
+      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    /* Contact Section */
+    #contact {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+      position: relative;
+    }
+    
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/dark-stripes.png');
+      opacity: 0.1;
+    }
+    
+    .contact-info {
+      background: rgba(31, 31, 31, 0.7);
+      border-radius: 15px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 242, 254, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .contact-info:hover {
+      border-color: rgba(0, 242, 254, 0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    .contact-icon {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-right: 15px;
+    }
+    
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: rgba(0, 242, 254, 0.1);
+      color: var(--primary);
+      border-radius: 50%;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: var(--primary);
+      color: var(--dark);
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--darker);
+      padding: 20px 0;
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+    }
+    
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    footer a:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .hero h3 {
+        font-size: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      section {
+        padding: 60px 0;
+      }
+      
+      .hero {
+        padding: 100px 0 60px;
+        text-align: center;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-img {
+        margin-top: 30px;
+        max-width: 80%;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .hero h3 {
+        font-size: 1.2rem;
+      }
+      
+      .hero p.lead {
+        font-size: 1rem;
+      }
+    }
+    /* Improved Text Visibility Adjustments */
+body {
+  color: #f5f5f5; /* Brighter text color */
+}
+
+/* Hero Section */
+.hero h3 {
+  color: rgba(255, 255, 255, 0.95); /* Increased opacity */
+}
+
+.hero p.lead {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 400; /* Slightly bolder */
+}
+
+/* Cards */
+.card {
+  background-color: #252525; /* Slightly lighter than original */
+}
+
+.card-body {
+  color: #f0f0f0;
+}
+
+/* Project Cards */
+.project-card h4 {
+  color: #f0f0f0 !important;
+}
+
+.project-card p.text-muted {
+  color: #b0b0b0 !important; /* Brighter muted text */
+}
+
+/* Contact Section */
+.contact-info {
+  background: rgba(40, 40, 40, 0.8); /* Slightly lighter */
+}
+
+.contact-info h5,
+.contact-info p {
+  color: #f0f0f0 !important;
+}
+
+/* Footer */
+footer {
+  color: #aaaaaa;
+}
+
+footer a {
+  color: #00f2fe;
+  font-weight: 500; /* Bolder links */
+}
+
+/* Skills Section */
+.skill-item h6 {
+  color: #f0f0f0;
+  font-weight: 500;
+}
+
+/* About Section */
+.card-text {
+  color: #e0e0e0;
+  line-height: 1.7;
+}
+
+.list-unstyled li {
+  color: #e0e0e0;
+}
+
+/* General Text Improvements */
+p, li {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70">
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="navbar">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <span>Mohammad Khan</span> | Full Stack Developer
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 order-lg-1 order-2" data-aos="fade-right">
+          <h1 class="fade-in">Hi, I'm <span class="text-gradient">Mohammad</span></h1>
+          <h3 class="fade-in delay-1">Full Stack Developer</h3>
+          <p class="lead fade-in delay-2">
+            I build responsive, accessible, and performant web applications using modern technologies.
+          </p>
+          <div class="d-flex gap-3 fade-in delay-3">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-outline-primary">Contact Me</a>
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-2 order-1 text-center" data-aos="fade-left">
+          <img src="https://cdn.dribbble.com/users/1162077/screenshots/3848914/programmer.gif" 
+               alt="Developer illustration" 
+               class="hero-img img-fluid"
+               style="max-height: 400px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="container" id="about">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 text-center" data-aos="fade-up">
+        <h2>About Me</h2>
+        <p class="lead">
+          Passionate full stack developer with expertise in front-end technologies and currently expanding my skills in Java development.
+        </p>
+        <div class="row mt-5">
+          <div class="col-md-6 mb-4" data-aos="fade-right">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="card-title text-gradient mb-4">
+                  <i class="fas fa-graduation-cap me-2"></i>Education
+                </h4>
+                <p class="card-text">
+                  Completed comprehensive courses in web development including:
+                </p>
+                <ul class="list-unstyled">
+                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>HTML5 & CSS3</li>
+                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>JavaScript (ES6+)</li>
+                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Bootstrap Framework</li>
+                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>MySQL Database</li>
+                  <li><i class="fas fa-check-circle text-primary me-2"></i>Currently learning Java</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4" data-aos="fade-left">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="card-title text-gradient mb-4">
+                  <i class="fas fa-bullseye me-2"></i>Mission
+                </h4>
+                <p class="card-text">
+                  I believe in using technology to create solutions that make a positive impact on society.
+                </p>
+                <p>
+                  My project "Next Gen Care NGO" exemplifies this philosophy by connecting donors with underprivileged communities to provide essential resources like food, education, and basic necessities.
+                </p>
+                <p>
+                  I'm committed to continuous learning and applying my skills to meaningful projects.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2>Technical Skills</h2>
+        <p class="lead">Technologies I work with</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-2 col-4 mb-4" data-aos="flip-up">
+          <div class="skill-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" 
+                 alt="HTML5" 
+                 class="skill-icon">
+            <h6>HTML5</h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-4 mb-4" data-aos="flip-up" data-aos-delay="50">
+          <div class="skill-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" 
+                 alt="CSS3" 
+                 class="skill-icon">
+            <h6>CSS3</h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-4 mb-4" data-aos="flip-up" data-aos-delay="100">
+          <div class="skill-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" 
+                 alt="Bootstrap" 
+                 class="skill-icon">
+            <h6>Bootstrap</h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-4 mb-4" data-aos="flip-up" data-aos-delay="150">
+          <div class="skill-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" 
+                 alt="JavaScript" 
+                 class="skill-icon">
+            <h6>JavaScript</h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-4 mb-4" data-aos="flip-up" data-aos-delay="200">
+          <div class="skill-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" 
+                 alt="MySQL" 
+                 class="skill-icon">
+            <h6>MySQL</h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-4 mb-4" data-aos="flip-up" data-aos-delay="250">
+          <div class="skill-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" 
+                 alt="Java" 
+                 class="skill-icon">
+            <h6>Java</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="container" id="projects">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2>Featured Projects</h2>
+      <p class="lead">Some of my recent work</p>
+    </div>
+    
+    <div class="row align-items-center mb-5" data-aos="fade-up">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="project-card">
+          <img src="image/ngo.png" 
+               alt="Next Gen Care NGO" 
+               class="project-img img-fluid w-100">
+          <div class="p-4">
+            <h4 class="text-gradient">Next Gen Care NGO</h4>
+            <p class="text">
+              A comprehensive platform connecting donors with underprivileged communities to facilitate the provision of food, education, and basic necessities.
+            </p>
+            <div class="mb-3">
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">Bootstrap</span>
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">PHP</span>
+              <span class="tech-badge">MySQL</span>
+            </div>
+            <a href="https://nextgencare.netlify.app" class="btn btn-primary">View Project</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <h3 class="mb-3">Project Highlights</h3>
+        <div class="d-flex mb-4" data-aos="fade-left">
+          <div class="me-3">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3" style="width: 60px; height: 60px;">
+              <i class="fas fa-users fs-4"></i>
+            </div>
+          </div>
+          <div>
+            <h5>User Management System</h5>
+            <p class="text mb-0">
+              Implemented secure authentication for donors, volunteers, and administrators with role-based access control.
+            </p>
+          </div>
+        </div>
+        <div class="d-flex mb-4" data-aos="fade-left" data-aos-delay="100">
+          <div class="me-3">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3" style="width: 60px; height: 60px;">
+              <i class="fas fa-donate fs-4"></i>
+            </div>
+          </div>
+          <div>
+            <h5>Donation Processing</h5>
+            <p class="text mb-0">
+              Developed intuitive donation forms with multiple payment options and real-time tracking.
+            </p>
+          </div>
+        </div>
+        <div class="d-flex" data-aos="fade-left" data-aos-delay="200">
+          <div class="me-3">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3" style="width: 60px; height: 60px;">
+              <i class="fas fa-chart-line fs-4"></i>
+            </div>
+          </div>
+          <div>
+            <h5>Admin Dashboard</h5>
+            <p class="text mb-0">
+              Created comprehensive analytics dashboard for administrators to monitor donations, volunteers, and impact metrics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- p2 -->
+    <div class="row align-items-center mb-5" data-aos="fade-up">
+  <div class="col-lg-6 mb-4 mb-lg-0">
+    <div class="project-card">
+      <img src="./image/coffee.png" 
+           alt="Coffee Shop Website" 
+           class="project-img img-fluid w-100">
+      <div class="p-4">
+        <h4 class="text-gradient">Coffee Shop Website</h4>
+        <p class="text">
+          A modern and responsive website for a coffee shop featuring interactive sections like menu, testimonials, and contact form built with Swiper.js and responsive design principles.
+        </p>
+        <div class="mb-3">
+          <span class="tech-badge">HTML</span>
+          <span class="tech-badge">CSS</span>
+          <span class="tech-badge">JavaScript</span>
+          <span class="tech-badge">Bootstrap</span>
+          <span class="tech-badge">Swiper.js</span>
+        </div>
+        <a href="https://mhodcoffeeshop.netlify.app/" class="btn btn-primary" target="_blank">View Project</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <h3 class="mb-3">Project Highlights</h3>
+    <div class="d-flex mb-4" data-aos="fade-left">
+      <div class="me-3">
+        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3" style="width: 60px; height: 60px;">
+          <i class="fas fa-mug-hot fs-4"></i>
+        </div>
+      </div>
+      <div>
+        <h5>Interactive Menu</h5>
+        <p class="text mb-0">
+          Designed an attractive coffee menu section with smooth scrolling and category filtering.
+        </p>
+      </div>
+    </div>
+    <div class="d-flex mb-4" data-aos="fade-left" data-aos-delay="100">
+      <div class="me-3">
+        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3" style="width: 60px; height: 60px;">
+          <i class="fas fa-comments fs-4"></i>
+        </div>
+      </div>
+      <div>
+        <h5>Swiper.js Testimonials</h5>
+        <p class="text mb-0">
+          Implemented a responsive testimonial slider using Swiper.js for dynamic customer feedback.
+        </p>
+      </div>
+    </div>
+    <div class="d-flex" data-aos="fade-left" data-aos-delay="200">
+      <div class="me-3">
+        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3" style="width: 60px; height: 60px;">
+          <i class="fas fa-mobile-alt fs-4"></i>
+        </div>
+      </div>
+      <div>
+        <h5>Mobile-Responsive Design</h5>
+        <p class="text mb-0">
+          Built with responsiveness in mind to ensure optimal user experience across all devices.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center" data-aos="fade-up">
+          <h2>Get In Touch</h2>
+          <p class="lead mb-5">
+            Interested in working together or have questions? I'd love to hear from you!
+          </p>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="contact-info">
+            <div class="d-flex align-items-center mb-4">
+              <i class="fas fa-envelope contact-icon"></i>
+              <div>
+                <h5 class="mb-0">Email</h5>
+                <a href="mailto:mdk972913@gmail.com" class="text-decoration-none">mdk972913@gmail.com</a>
+              </div>
+            </div>
+            <!-- phone -->
+             <div class="d-flex align-items-center mb-4">
+            <i class="fas fa-phone contact-icon"></i>
+              <div>
+                <h5 class="mb-0">Phone</h5>
+                <a href="mailto:mdk972913@gmail.com" class="text-decoration-none">7387006733</a>
+              </div>
+              </div>
+            <div class="d-flex align-items-center mb-4">
+              <i class="fas fa-map-marker-alt contact-icon"></i>
+              <div>
+                <h5 class="mb-0">Location</h5>
+                <p class="mb-0">Pune Maharashtra</p>
+              </div>
+            </div>
+            <div class="text-center mt-5">
+              <h5 class="mb-3">Connect With Me</h5>
+              <div class="social-links d-flex justify-content-center">
+                <a href="https://www.linkedin.com/in/mohammad-khan-972913bh/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/mohammad9729" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="mb-2">&copy; <span id="year"></span> Mohammad Khan. All rights reserved.</p>
+      <p class="mb-0">
+        Crafted with <i class="fas fa-heart text-danger"></i> and 
+        <i class="fas fa-coffee text-warning"></i>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS animation
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+    
+    // Update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
